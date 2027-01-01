@@ -1,6 +1,6 @@
 # Design Note: How the Physics, Linear Algebra, and Solver Work
 
-This document explains the circuit physics, matrix setup, and engineering trade-offs behind `static-ir-drop-explorer`. My goal in building the solver was to take two foundational physics rules—Ohm's Law and Kirchhoff's Current Law—and scale them up from a 3-resistor textbook problem to a 1,024-point interactive chip grid.
+This document explains the circuit physics, matrix setup, and engineering trade-offs behind `static-ir-drop-explorer`. My goal in building the solver was to take two foundational physics rules; Ohm's Law and Kirchhoff's Current Law; and scale them up from a 3-resistor textbook problem to a 1,024-point interactive chip grid.
 
 ## 1. The Physical Model: Turning a Chip into a Resistor Grid
 
@@ -115,7 +115,7 @@ In fact, each row of $\mathbf{G}$ has at most **5 non-zero entries** (the point 
 
 $$\text{Non-zero entries} \le 5 \times 1024 = 5,120 \quad \text{out of } 1,048,576 \text{ slots}$$
 
-Over **99.5%** of the matrix is empty zeros!
+Over **99.5%** of the matrix is empty zeros.
 
 To take advantage of this in `app.py`:
 
