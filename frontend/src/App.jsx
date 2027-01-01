@@ -106,7 +106,7 @@ export default function App() {
 
   useEffect(() => {
     if (current.compare && !pair) {
-      Promise.all([solve(MOVED), solve(CENTERED)]).then(setPair).catch(() => setError('Backend not reachable.'))
+      Promise.all([solve(MOVED), solve(CENTERED), solve(ORIGINAL)]).then(setPair).catch(() => setError('Backend not reachable.'))
     }
   }, [current, pair])
 
@@ -158,7 +158,7 @@ export default function App() {
       </aside>
       <section>
         <p className="stats" style={{ visibility: current.heat ? 'visible' : 'hidden' }}>
-          {error ? <span className="error">{error}</span> : current.compare ? 'Two layouts, same chip' : data &&
+          {error ? <span className="error">{error}</span> : current.compare ? <>Two layouts, same chip{pair?.[2] && <span className="initial">Starting layout: worst {pair[2].peak.toFixed(2)} mV · average {pair[2].mean.toFixed(2)} mV</span>}</> : data &&
             <>Worst loss <b>{data.peak.toFixed(2)} mV</b> · Average <b>{data.mean.toFixed(2)} mV</b></>}
         </p>
         <div className="stage">

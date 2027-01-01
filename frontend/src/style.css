@@ -13,6 +13,7 @@ dd { margin: 2px 0 0; line-height: 1.35; }
 .heat { background: linear-gradient(90deg, #420a68, #fca50a); }
 .stats { font-size: 16px; min-height: 22px; }
 .error { color: #ff8a80; }
+.initial { display: block; margin-top: 14px; color: #ffd54a; font-weight: 600; }
 .stage { width: var(--map); height: var(--map); display: flex; align-items: center; }
 svg { width: 100%; display: block; touch-action: none; user-select: none; }
 .cell { transition: fill 1.2s; }
