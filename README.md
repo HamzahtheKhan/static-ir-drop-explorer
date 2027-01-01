@@ -45,7 +45,7 @@ Testing different layouts in the app revealed an important engineering trade-off
 | Power Bump Layout | Average Loss | Worst Hotspot | What Happened? |
 | --- | --- | --- | --- |
 | Original Grid (`[0, 8, 16, 24]`) | 3.07 mV | 6.87 mV | Bumps sit shifted toward the top-left edges, leaving the bottom-right overhang far from power. |
-| One Bump Moved (`(8,16) -> (11,12)`) | 3.05 mV | 6.57 mV | Moving one bump next to the busiest $12\text{ mA}$ block lowers the worst loss on the chip; and shifts the bottleneck to the lower block. |
+| One Bump Moved (`(8,16) -> (11,12)`) | 2.96 mV | 6.57 mV | Moving one bump next to the busiest $12\text{ mA}$ block lowers the worst loss on the chip; and shifts the bottleneck to the lower block. |
 | All Bumps Centered (`[4, 12, 20, 28]`) | 2.43 mV | 7.17 mV | Centering the grid cuts average loss by 20%+ but makes the worst spot worse because bumps sit slightly farther from the center of the $12\text{ mA}$ block. |
 
 On a real processor, the single worst hotspot limits how fast the chip can run; showing that "better" depends on what you measure, and symmetric layouts aren't always optimal when the workload itself is uneven.
