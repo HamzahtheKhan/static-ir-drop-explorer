@@ -92,10 +92,6 @@ export default function App() {
   const [error, setError] = useState('')
   const [hover, setHover] = useState(null)
   const [playing, setPlaying] = useState(false)
-  const [captions, setCaptions] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('captions-v3')) || BEATS.map((b) => b.text) }
-    catch { return BEATS.map((b) => b.text) }
-  })
   const drag = useRef(null)
   const current = BEATS[beat]
   const edited = bumps !== current.bumps
@@ -124,12 +120,6 @@ export default function App() {
     }, current.secs * 1000)
     return () => clearTimeout(t)
   }, [playing, beat])
-
-  const edit = (text) => {
-    const next = captions.map((c, i) => (i === beat ? text : c))
-    setCaptions(next)
-    try { localStorage.setItem('captions-v3', JSON.stringify(next)) } catch {}
-  }
 
   const cellAt = (e) => {
     const box = e.currentTarget.getBoundingClientRect()
@@ -190,7 +180,7 @@ export default function App() {
           )}
         </div>
         <p className="chapter">{current.scene + 1} of {SCENES.length} · {SCENES[current.scene]}</p>
-        <p className="caption">{captions[beat]}</p>
+        <p className="caption">{current.text}</p>
         <p className="solved">
           {current.scene === 1 && data && `Solved 1,024 linear equations for 1,024 voltages in ${data.ms.toFixed(1)} milliseconds`}
         </p>
@@ -207,7 +197,6 @@ export default function App() {
             ? `Row ${hover[0]}, column ${hover[1]}: lost ${data.drop[hover[0]][hover[1]].toFixed(2)} mV, uses ${data.load[hover[0]][hover[1]]} mA`
             : 'Drag a blue dot. Hover to inspect a point.'}
         </p>
-        <label>Edit this caption<input value={captions[beat]} onChange={(e) => edit(e.target.value)} /></label>
       </section>
     </main>
   )
