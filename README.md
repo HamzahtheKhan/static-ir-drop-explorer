@@ -6,7 +6,9 @@ After modeling delay along a single wire ([rc-wire-delay-simulator](https://gith
 
 An interactive circuit solver and visualizer that simulates static IR drop (voltage loss across resistive wires) on a simplified $32 \times 32$ microprocessor power grid.
 
-I built this project to explore a fundamental hardware engineering question: When a computer chip has busy, power-hungry regions, where should you place its power entry points to minimize voltage loss—and how fast can we calculate the result?
+I built this project to explore a fundamental hardware engineering question: When a computer chip has busy, power-hungry regions; 
+where should you place its power entry points to minimize voltage loss?  
+and how fast can we calculate the result?
 
 ## Why Voltage Loss Matters on a Chip
 
@@ -23,7 +25,7 @@ On a real chip, these wires are nanometers thick and have measurable resistance.
 
 ## How the Math Works (Quick Summary)
 
-Each of the 1,024 points on the $32 \times 32$ chip is modeled using two rules from DC circuits—Ohm's Law and Kirchhoff's Current Law (KCL):
+Each of the 1,024 points on the $32 \times 32$ chip is modeled using two rules from DC circuits; Ohm's Law and Kirchhoff's Current Law (KCL):
 
 1. **Power Bumps ($1.0\text{ V}$):** The 16 power bumps are fixed directly at $V_{DD} = 1.0\text{ V}$.
 2. **Wire Grid ($0.05\ \Omega$):** Every grid point connects to its up, down, left, and right neighbors through short wire segments of resistance $R = 0.05\ \Omega$ (conductance $g = \frac{1}{R} = 20\text{ S}$).
