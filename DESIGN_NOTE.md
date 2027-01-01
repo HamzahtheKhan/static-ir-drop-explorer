@@ -13,7 +13,7 @@ To simulate how voltage drops across a processor, I modeled the chip from above 
   - **Busy Block 2** (rows `18..26`, cols `17..25`): draws $9\text{ mA}$ ($0.009\text{ A}$) per point.
   - **Idle Background** (everywhere else): draws $0.5\text{ mA}$ ($0.0005\text{ A}$) per point.
 
-Because this is a **static** (steady-state DC) model, currents and voltages are constant over time—meaning capacitors and inductors don't play a role yet, and the entire grid behaves as a pure resistor network.
+Because this is a **static** (steady-state DC) model, currents and voltages are constant over time;meaning capacitors and inductors don't play a role yet, and the entire grid behaves as a pure resistor network.
 
 *(Note: All constants are simplified, assumed values chosen to make millivolt losses clear and intuitive, not real commercial chip specifications.)*
 
@@ -31,7 +31,7 @@ $$I_{\text{branch}} = \frac{v_{\text{neighbor}} - v_i}{R_{\text{wire}}} = g(v_{\
 
 ### Case A: The Point Is a Power Bump
 
-If point $i$ has a power bump sitting directly on it, we already know its voltage—it is locked to the power supply:
+If point $i$ has a power bump sitting directly on it, we already know its voltage;it is locked to the power supply:
 
 $$1.0 \cdot v_i = V_{DD} \quad (1.0\text{ V})$$
 
@@ -53,7 +53,7 @@ Collect the $-v_i$ terms together:
 
 $$-4g v_i + g v_{\text{up}} + g v_{\text{down}} + g v_{\text{left}} + g v_{\text{right}} = I_i$$
 
-Finally, multiply both sides by $-1$ so the main diagonal term ($v_i$) is positive—this matches lines 43–46 of `backend/app.py`:
+Finally, multiply both sides by $-1$ so the main diagonal term ($v_i$) is positive;this matches lines 43–46 of `backend/app.py`:
 
 $$4g v_i - g v_{\text{up}} - g v_{\text{down}} - g v_{\text{left}} - g v_{\text{right}} = -I_i$$
 
@@ -103,13 +103,13 @@ $$\text{drop}_{r,c} = (V_{DD} - v_{r,c}) \times 1000$$
 In `app.py`, if the user sends zero power bumps, the API immediately rejects the request (`"Add at least one bump"`). Both physically and mathematically, the system breaks without one:
 
 - **Physically:** If load circuits pull current out of a grid that has no power source connected anywhere, there is no reference voltage.
-- **Mathematically:** Without at least one `1.0 * v_i = 1.0` bump row to anchor the voltages, every single row in $\mathbf{G}$ has coefficients that add up to zero ($+4g - g - g - g - g = 0$). That makes the matrix **singular** (non-invertible)—you could add $+5\text{ V}$ to every voltage on the grid and all the voltage differences would stay identical, meaning there is no unique solution. Adding even a single $1.0\text{ V}$ bump anchors the entire connected grid and guarantees one unique answer.
+- **Mathematically:** Without at least one `1.0 * v_i = 1.0` bump row to anchor the voltages, every single row in $\mathbf{G}$ has coefficients that add up to zero ($+4g - g - g - g - g = 0$). That makes the matrix **singular** (non-invertible);you could add $+5\text{ V}$ to every voltage on the grid and all the voltage differences would stay identical, meaning there is no unique solution. Adding even a single $1.0\text{ V}$ bump anchors the entire connected grid and guarantees one unique answer.
 
 ## 4. Making It Fast: Why Sparse Matrices Matter
 
 When you drag a power bump across the screen with your mouse, the browser fires solve requests continuously as you cross grid squares. For dragging to feel smooth, the backend needs to solve those $1,024$ equations in just a couple of milliseconds.
 
-A full $1024 \times 1024$ matrix has $1,048,576$ numbers. Solving a dense $1024 \times 1024$ matrix with standard Gaussian elimination (`numpy.linalg.solve`) wastes almost all of its time multiplying and adding zeros—because on a 2D grid, point `(0, 0)` isn't wired directly to point `(25, 30)`.
+A full $1024 \times 1024$ matrix has $1,048,576$ numbers. Solving a dense $1024 \times 1024$ matrix with standard Gaussian elimination (`numpy.linalg.solve`) wastes almost all of its time multiplying and adding zeros;because on a 2D grid, point `(0, 0)` isn't wired directly to point `(25, 30)`.
 
 In fact, each row of $\mathbf{G}$ has at most **5 non-zero entries** (the point itself plus up to 4 neighbors):
 
@@ -137,7 +137,7 @@ Building the React + SVG interface (`frontend/src/App.jsx`) involved two practic
 Walking through the layouts in `App.jsx` highlights why visual intuition alone isn't enough when designing hardware:
 
 1. **Distance + High Draw Compound Together:** In the initial grid, the worst loss ($6.87\text{ mV}$ at row 11, col 11) happens inside the $12\text{ mA}$ block halfway between surrounding power bumps. Meanwhile, the bottom-right corner `(29, 29)` barely uses any power ($0.5\text{ mA}$), yet still loses substantial voltage because its electricity has to travel past a busy $9\text{ mA}$ block along resistive wires from `(24, 24)`.
-2. **Fixing One Bottleneck Exposes Another:** Dragging one bump from `(8, 16)` over to `(11, 12)` right beside the primary hotspot drops peak chip loss from $6.87\text{ mV}$ to $6.57\text{ mV}$—at which point the lower $9\text{ mA}$ block becomes the new worst spot on the chip.
+2. **Fixing One Bottleneck Exposes Another:** Dragging one bump from `(8, 16)` over to `(11, 12)` right beside the primary hotspot drops peak chip loss from $6.87\text{ mV}$ to $6.57\text{ mV}$;at which point the lower $9\text{ mA}$ block becomes the new worst spot on the chip.
 3. **Average vs. Worst-Case Trade-off:** Centering all 16 bumps evenly (`[4, 12, 20, 28]`) looks cleaner geometrically and drops the *average* voltage loss across the whole chip from $3.07\text{ mV}$ down to $2.43\text{ mV}$. Yet the *worst* point on the chip actually climbs from $6.87\text{ mV}$ up to $7.17\text{ mV}$, because centering shifts a bump that used to sit right on `(8, 8)` inside the $12\text{ mA}$ block slightly farther away from its core.
 
-Because a processor fails if *any* critical circuit drops below its required voltage, chip designers have to optimize for the **worst hotspot**, not just the chip-wide average—motivating automated layout search and ML surrogates as the natural next step for this project.
+Because a processor fails if *any* critical circuit drops below its required voltage, chip designers have to optimize for the **worst hotspot**, not just the chip-wide average;motivating automated layout search and ML surrogates as the natural next step for this project.
